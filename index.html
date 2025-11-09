@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <title>YouTube – Home</title>
+    <link rel="shortcut icon" href="youtube-logo-2431.png" type="image">
+    <link href="style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/b8a48a212f.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Mobile-specific optimizations -->
+  </head>
+  <body>
+    <header class="topbar" role="banner">
+      <div class="left">
+        <button
+          class="hamburger"
+          aria-label="Toggle sidebar"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="/Youtube-clone/index.html" class="logo" aria-label="YouTube Home">
+          <span class="logo-icon" aria-hidden="true"
+            ><i class="fa-brands fa-youtube"></i
+          ></span>
+          <span class="logo-text">YouTube</span>
+        </a>
+      </div>
+      <div class="center">
+        <form class="search" role="search">
+          <input
+            type="text"
+            placeholder="Search"
+            aria-label="Search"
+            autocomplete="off"
+          />
+          <button type="submit" class="search-btn" aria-label="Search">
+            <span aria-hidden="true"
+              ><i
+                class="fa-solid fa-magnifying-glass"
+                
+              ></i
+            ></span>
+          </button>
+          <button
+            type="button"
+            class="mic-btn"
+            aria-label="Search with your voice"
+          >
+            <span aria-hidden="true"
+              ><i class="fa-solid fa-microphone" style="font-size: 25px"></i
+            ></span>
+          </button>
+        </form>
+        <!-- Mobile search button -->
+        <button class="mobile-search-btn" aria-label="Open search">
+          <span aria-hidden="true"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></span>
+        </button>
+      </div>
+      <div class="right">
+        <button
+          class="icon-btn"
+          aria-label="Create"
+          <span aria-hidden="true"
+            ><i
+              class="fa-solid fa-plus"
+              style="font-size: 25px;"
+            ></i
+          ></span>
+          <span class="logo-text" style="font-size: 14px; font-weight: 500"
+            >Create</span
+          >
+        </button>
+        <button class="icon-btn" aria-label="Notifications">
+          <span aria-hidden="true"
+            ><i class="fa-solid fa-bell" style="font-size: 25px"></i
+          ></span>
+        </button>
+        <button class="avatar" aria-label="Profile">A</button>
+      </div>
+    </header>
+
+    <div class="app">
+      <aside class="sidebar" aria-label="Primary navigation" role="navigation">
+        <nav role="navigation">
+          <a class="item active" href="/Youtube-clone/index.html" aria-current="page">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-house"></i></span
+            ><span>Home</span>
+          </a>
+          <a class="item" href="/Youtube-clone/shorts.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-film"></i></span
+            ><span>Shorts</span>
+          </a>
+          <a class="item" href="/Youtube-clone/subscriptions.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-tv"></i></span
+            ><span>Subscriptions</span>
+          </a>
+          <hr role="separator" />
+          <a class="item" href="/Youtube-clone/library.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-book"></i></span
+            ><span>Library</span>
+          </a>
+          <a class="item" href="/Youtube-clone/history.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-clock-rotate-left"></i></span
+            ><span>History</span>
+          </a>
+          <a class="item" href="/Youtube-clone/your-videos.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-video"></i></span
+            ><span>Your videos</span>
+          </a>
+          <a class="item" href="/Youtube-clone/watch-later.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-clock"></i></span
+            ><span>Watch later</span>
+          </a>
+          <a class="item" href="/Youtube-clone/liked-videos.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-regular fa-thumbs-up"></i></span
+            ><span>Liked videos</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="content" aria-label="Main content" role="main">
+        <section class="chips" role="tablist" aria-label="Category filters">
+          <button
+            class="chip active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="videos"
+          >
+            All
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            Music
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            Gaming
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            Live
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            Mixes
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            News
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            Sports
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            Programming
+          </button>
+          <button
+            class="chip"
+            role="tab"
+            aria-selected="false"
+            aria-controls="videos"
+          >
+            Podcasts
+          </button>
+        </section>
+
+        <section
+          class="grid"
+          id="videos"
+          role="tabpanel"
+          aria-label="Video grid"
+        >
+          <!-- Cards inserted by JS for brevity; fallback static examples: -->
+          <article class="card" role="article">
+            <a
+              class="thumb"
+              href="#"
+              aria-label="Watch video: Building a Responsive UI Like YouTube"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1280&auto=format&fit=crop"
+                alt="Video thumbnail showing responsive UI design"
+                loading="lazy"
+              />
+            </a>
+            <div class="meta">
+              <div class="channel">
+                <div class="avatar" aria-label="Robotics channel">R</div>
+              </div>
+              <div class="info">
+                <h3 class="title">
+                  Building a Responsive UI Like YouTube (Placeholder)
+                </h3>
+                <div class="sub">Robotics • 1.2M views • 2 days ago</div>
+              </div>
+            </div>
+          </article>
+          <article class="card" role="article">
+            <a
+              class="thumb"
+              href="#"
+              aria-label="Watch video: Deep Dive into CSS Grid"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=1280&auto=format&fit=crop"
+                alt="Video thumbnail showing CSS grid layout"
+                loading="lazy"
+              />
+            </a>
+            <div class="meta">
+              <div class="channel">
+                <div class="avatar" aria-label="Design Hub channel">D</div>
+              </div>
+              <div class="info">
+                <h3 class="title">Deep Dive into CSS Grid (Placeholder)</h3>
+                <div class="sub">Design Hub • 420K views • 1 week ago</div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Mobile search button functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileSearchBtn = document.querySelector(".mobile-search-btn");
+
+        if (mobileSearchBtn) {
+          mobileSearchBtn.addEventListener("click", function () {
+            // Navigate to search page
+            window.location.href = "search.html";
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

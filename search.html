@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    
+    <title>Search - YouTube</title>
+    <link rel="shortcut icon" href="youtube-logo-2431.png" type="image">
+    <link href="style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/b8a48a212f.js"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      /* Search page specific styles */
+      .search-page {
+        min-height: 100vh;
+      }
+
+      .search-container {
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .search-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .back-btn {
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 18px;
+        color: #0f0f0f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.1);
+      }
+
+      .search-form {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 25px;
+        padding: 4px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      .search-input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        padding: 12px 16px;
+        font-size: 16px;
+        outline: none;
+        color: #0f0f0f;
+      }
+
+      .search-input::placeholder {
+        color: #666;
+      }
+
+      .search-submit {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 20px;
+
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .search-submit:hover {
+        transform: scale(1.05);
+      }
+
+      .search-results {
+        margin-top: 24px;
+      }
+
+      .search-suggestions {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        padding: 16px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .suggestions-title {
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 12px;
+        color: #0f0f0f;
+      }
+
+      .suggestion-item {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .suggestion-item:last-child {
+        border-bottom: none;
+      }
+
+      .suggestion-item:hover {
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 8px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .suggestion-icon {
+        font-size: 18px;
+      }
+
+      .suggestion-text {
+        font-size: 14px;
+        color: #0f0f0f;
+      }
+
+      .recent-searches {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        padding: 16px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      .recent-title {
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 12px;
+        color: #0f0f0f;
+      }
+
+      .recent-item {
+        padding: 8px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .recent-item:hover {
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 8px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .recent-icon {
+        font-size: 16px;
+        color: #666;
+      }
+
+      .recent-text {
+        font-size: 14px;
+        color: #0f0f0f;
+      }
+
+      /* Mobile optimizations */
+      @media (max-width: 640px) {
+        .search-container {
+          padding: 16px;
+        }
+
+        .search-header {
+          gap: 12px;
+          margin-bottom: 20px;
+        }
+
+        .search-form {
+          border-radius: 25px;
+        }
+
+        .search-input {
+          font-size: 16px; /* Prevents zoom on iOS */
+          padding: 10px 14px;
+        }
+      }
+    </style>
+  </head>
+  <body class="search-page">
+    <div class="search-container">
+      <div class="search-header">
+        <button class="back-btn" aria-label="Go back" onclick="history.back()">
+          <span aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span>
+        </button>
+        <form class="search-form" role="search">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search YouTube"
+            aria-label="Search"
+            autocomplete="off"
+            autofocus
+          />
+          <button type="submit" class="search-submit" aria-label="Search">
+            <span aria-hidden="true"
+              ><i class="fa-solid fa-magnifying-glass"></i
+            ></span>
+          </button>
+        </form>
+      </div>
+
+      <div class="search-results">
+        <div class="search-suggestions">
+          <h3 class="suggestions-title">Trending searches</h3>
+          <div
+            class="suggestion-item"
+            onclick="searchFor('JavaScript tutorial')"
+          >
+            <span class="suggestion-icon" aria-hidden="true"
+              ><i class="fa-solid fa-arrow-trend-up"></i
+            ></span>
+            <span class="suggestion-text">JavaScript tutorial</span>
+          </div>
+          <div class="suggestion-item" onclick="searchFor('React hooks')">
+            <span class="suggestion-icon" aria-hidden="true"
+              ><i class="fa-solid fa-arrow-trend-up"></i
+            ></span>
+            <span class="suggestion-text">React hooks</span>
+          </div>
+          <div class="suggestion-item" onclick="searchFor('CSS Grid')">
+            <span class="suggestion-icon" aria-hidden="true"
+              ><i class="fa-solid fa-arrow-trend-up"></i
+            ></span>
+            <span class="suggestion-text">CSS Grid</span>
+          </div>
+          <div class="suggestion-item" onclick="searchFor('Node.js')">
+            <span class="suggestion-icon" aria-hidden="true"
+              ><i class="fa-solid fa-arrow-trend-up"></i
+            ></span>
+            <span class="suggestion-text">Node.js</span>
+          </div>
+        </div>
+
+        <div class="recent-searches">
+          <h3 class="recent-title">Recent searches</h3>
+          <div class="recent-item" onclick="searchFor('Web development')">
+            <span class="recent-icon" aria-hidden="true"
+              ><i class="fa-solid fa-clock"></i
+            ></span>
+            <span class="recent-text">Web development</span>
+          </div>
+          <div class="recent-item" onclick="searchFor('Python programming')">
+            <span class="recent-icon" aria-hidden="true"
+              ><i class="fa-solid fa-clock"></i
+            ></span>
+            <span class="recent-text">Python programming</span>
+          </div>
+          <div class="recent-item" onclick="searchFor('UI/UX design')">
+            <span class="recent-icon" aria-hidden="true"
+              ><i class="fa-solid fa-clock"></i
+            ></span>
+            <span class="recent-text">UI/UX design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Search functionality
+      function searchFor(query) {
+        const searchInput = document.querySelector(".search-input");
+        searchInput.value = query;
+
+        // Simulate search (in real app, this would navigate to results)
+        alert(`Searching for: "${query}"`);
+
+        // You could redirect to a results page here:
+        // window.location.href = `results.html?q=${encodeURIComponent(query)}`;
+      }
+
+      // Handle form submission
+      document
+        .querySelector(".search-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const query = document.querySelector(".search-input").value.trim();
+
+          if (query) {
+            searchFor(query);
+          }
+        });
+
+      // Auto-focus search input
+      document.querySelector(".search-input").focus();
+
+      // Handle back button
+      document
+        .querySelector(".back-btn")
+        .addEventListener("click", function () {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    
+    <title>YouTube – Your videos</title>
+    <link rel="shortcut icon" href="youtube-logo-2431.png" type="image">
+    <link href="style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/b8a48a212f.js"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      .studio-container {
+        padding: 16px 24px;
+      }
+      .studio-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #e5e5e5;
+      }
+      .studio-title {
+        font-size: 24px;
+        font-weight: 500;
+        margin: 0;
+      }
+      .upload-btn {
+        background: #e11;
+        color: #fff;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .upload-btn:hover {
+        background: #c00;
+      }
+      .videos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .video-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .video-thumb {
+        position: relative;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+      }
+      .video-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .video-info {
+        padding: 12px;
+      }
+      .video-title {
+        font-size: 14px;
+        font-weight: 500;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .video-stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .video-views {
+        font-size: 12px;
+        color: #606060;
+      }
+      .video-status {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 12px;
+        background: #e11 !important;
+        color: #fff;
+      }
+      .video-status:hover {
+        background: #c00 !important;
+      }
+      .video-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .action-btn {
+        background: #e11;
+border: none;
+color: white;
+        border-radius: 4px;
+        padding: 4px 8px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .action-btn:hover {
+        background: #c00;
+      }
+      .action-btn.primary {
+        background: #e11;
+        color: #fff;
+        border-color: #e11;
+      }
+      .action-btn.primary:hover {
+        background: #c00;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #606060;
+      }
+      .empty-state h3 {
+        font-size: 18px;
+        margin: 0 0 8px 0;
+      }
+      .empty-state p {
+        font-size: 14px;
+        margin: 0 0 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar" role="banner">
+      <div class="left">
+        <button
+          class="hamburger"
+          aria-label="Toggle sidebar"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars" style="font-size: 20px"></i>
+        </button>
+        <a href="/Youtube-clone/index.html" class="logo" aria-label="YouTube Home">
+          <span class="logo-icon" aria-hidden="true"
+            ><i
+              class="fa-brands fa-youtube"
+              style="font-size: 25px; color: #ff0000"
+            ></i
+          ></span>
+          <span class="logo-text">YouTube</span>
+        </a>
+      </div>
+      <div class="center">
+        <form class="search" role="search">
+          <input
+            type="text"
+            placeholder="Search"
+            aria-label="Search"
+            autocomplete="off"
+          />
+          <button type="submit" class="search-btn" aria-label="Search">
+            <span aria-hidden="true"
+              ><i
+                class="fa-solid fa-magnifying-glass"
+                style="font-size: 20px; cursor: pointer"
+              ></i
+            ></span>
+          </button>
+          <button
+            type="button"
+            class="mic-btn"
+            aria-label="Search with your voice"
+          >
+            <span aria-hidden="true"
+              ><i
+                class="fa-solid fa-microphone"
+                style="font-size: 20px; cursor: pointer"
+              ></i
+            ></span>
+          </button>
+        </form>
+        <!-- Mobile search button -->
+        <button class="mobile-search-btn" aria-label="Open search">
+          <span aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+        </button>
+      </div>
+      <div class="right">
+        <button class="icon-btn" aria-label="Create">
+          <span aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <button class="icon-btn" aria-label="Notifications">
+          <span aria-hidden="true"><i class="fa-solid fa-bell"></i></span>
+        </button>
+        <button class="avatar" aria-label="Profile">A</button>
+      </div>
+    </header>
+
+    <div class="app">
+      <aside class="sidebar" aria-label="Primary navigation" role="navigation">
+        <nav role="navigation">
+          <a class="item" href="/Youtube-clone/index.html" aria-current="page">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-house"></i></span
+            ><span>Home</span>
+          </a>
+          <a class="item" href="/Youtube-clone/shorts.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-film"></i></span
+            ><span>Shorts</span>
+          </a>
+          <a class="item" href="/Youtube-clone/subscriptions.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-tv"></i></span
+            ><span>Subscriptions</span>
+          </a>
+          <hr role="separator" />
+          <a class="item" href="/Youtube-clone/library.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-book"></i></span
+            ><span>Library</span>
+          </a>
+          <a class="item" href="/Youtube-clone/history.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-clock-rotate-left"></i></span
+            ><span>History</span>
+          </a>
+          <a class="item active" href="/Youtube-clone/your-videos.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-solid fa-video"></i></span
+            ><span>Your videos</span>
+          </a>
+          <a class="item" href="/Youtube-clone/watch-later.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-regular fa-clock"></i></span
+            ><span>Watch later</span>
+          </a>
+          <a class="item" href="/Youtube-clone/liked-videos.html">
+            <span class="i" aria-hidden="true"
+              ><i class="fa-regular fa-thumbs-up"></i></span
+            ><span>Liked videos</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="content" aria-label="Main content">
+        <div class="studio-container">
+          <div class="studio-header">
+            <h1 class="studio-title">Your Videos</h1>
+            <button class="upload-btn">Upload video</button>
+          </div>
+
+          <div class="videos-grid" id="videos-grid">
+            <!-- Videos will be populated by JavaScript -->
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Mobile search button functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileSearchBtn = document.querySelector(".mobile-search-btn");
+
+        if (mobileSearchBtn) {
+          mobileSearchBtn.addEventListener("click", function () {
+            // Navigate to search page
+            window.location.href = "search.html";
+          });
+        }
+      });
+
+      // Generate your videos content
+      const yourVideosData = [
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop",
+          title: "How to Build a React App from Scratch - Complete Tutorial",
+          views: "1.2M views",
+          status: "Public",
+          uploadDate: "2 days ago",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=400&auto=format&fit=crop",
+          title: "Perfect Pasta Recipe - Restaurant Quality at Home",
+          views: "856K views",
+          status: "Public",
+          uploadDate: "1 week ago",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=400&auto=format&fit=crop",
+          title: "30-Minute Full Body Workout - No Equipment Needed",
+          views: "2.1M views",
+          status: "Public",
+          uploadDate: "2 weeks ago",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=400&auto=format&fit=crop",
+          title: "iPhone 15 Pro Max Review - Worth the Upgrade?",
+          views: "3.2M views",
+          status: "Public",
+          uploadDate: "3 weeks ago",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=400&auto=format&fit=crop",
+          title: "Best Headphones Review 2024 - Complete Comparison",
+          views: "1.8M views",
+          status: "Public",
+          uploadDate: "1 month ago",
+        },
+        {
+          thumb:
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop",
+          title: "Building a Custom PC - Step by Step Guide",
+          views: "502K views",
+          status: "Public",
+          uploadDate: "1 month ago",
+        },
+      ];
+
+      const videosGrid = document.getElementById("videos-grid");
+
+      if (yourVideosData.length === 0) {
+        videosGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>No videos yet</h3>
+          <p>Upload your first video to get started</p>
+          <button class="upload-btn">Upload video</button>
+        </div>
+      `;
+      } else {
+        yourVideosData.forEach((video) => {
+          const card = document.createElement("article");
+          card.className = "video-card";
+          card.innerHTML = `
+          <div class="video-thumb">
+            <img src="${video.thumb}" alt="Video thumbnail" />
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">${video.title}</h3>
+            <div class="video-stats">
+              <span class="video-views">${video.views}</span>
+              <span class="video-status">${video.status}</span>
+            </div>
+            <div class="video-actions">
+              <button class="action-btn">Edit</button>
+              <button class="action-btn">Analytics</button>
+              <button class="action-btn primary">View</button>
+            </div>
+          </div>
+        `;
+          videosGrid.appendChild(card);
+        });
+      }
+
+      // Add upload functionality
+      const uploadBtn = document.querySelector(".upload-btn");
+      uploadBtn.addEventListener("click", () => {
+        alert("Upload functionality would be implemented here");
+      });
+    </script>
+  </body>
+</html>
